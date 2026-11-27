@@ -1,0 +1,59 @@
+{
+ "run_id": "spec-1",
+ "audit": 1,
+ "verdict": "PERFECT",
+ "criteria": [
+  {
+   "id": "C1",
+   "evidence": "17 tests OK",
+   "pass": true,
+   "severity": "blocker"
+  },
+  {
+   "id": "C2",
+   "evidence": "verify and adhoc checks pass",
+   "pass": true,
+   "severity": "blocker"
+  },
+  {
+   "id": "C3",
+   "evidence": "float 0.0 for empty",
+   "pass": true,
+   "severity": "blocker"
+  },
+  {
+   "id": "C4",
+   "evidence": "lower+split",
+   "pass": true,
+   "severity": "blocker"
+  },
+  {
+   "id": "C5",
+   "evidence": "sort key (-count, word); n<=0 gives []",
+   "pass": true,
+   "severity": "blocker"
+  },
+  {
+   "id": "C6",
+   "evidence": "Kelvin sign and non-ASCII ignored, z counted",
+   "pass": true,
+   "severity": "blocker"
+  },
+  {
+   "id": "C7",
+   "evidence": "signatures (text),(text,n)",
+   "pass": true,
+   "severity": "blocker"
+  },
+  {
+   "id": "C8",
+   "evidence": "17 tests, no removed original lines in diff",
+   "pass": true,
+   "severity": "major"
+  }
+ ],
+ "findings": [],
+ "not_checked": [
+  "Exotic Unicode whitespace beyond str.split semantics (e.g. NBSP) was only spot-checked; follows Python str.split"
+ ]
+}

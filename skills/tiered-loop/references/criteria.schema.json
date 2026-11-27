@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tiered-loop/criteria.schema.json",
+  "title": "tiered-loop criteria.json",
+  "description": "The yardstick of one run. Written by the orchestrator before any worker starts.",
+  "type": "object",
+  "required": ["run_id", "goal", "created", "tiers", "budgets", "tracks", "criteria"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "goal": {"type": "string", "minLength": 1},
+    "created": {"type": "string", "format": "date-time"},
+    "tiers": {
+      "type": "object",
+      "required": ["orchestrator", "reviewer", "worker", "auditor"],
+      "additionalProperties": false,
+      "properties": {
+        "orchestrator": {"enum": ["opus", "sonnet", "haiku"]},
+        "runner": {"enum": ["opus", "sonnet", "haiku"]},
+        "reviewer": {"enum": ["opus", "sonnet", "haiku"]},
+        "worker": {"enum": ["opus", "sonnet", "haiku"]},
+        "auditor": {"enum": ["opus", "sonnet", "haiku"]}
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "required": ["max_iterations", "max_rounds", "max_agent_calls", "max_seconds", "stall_rounds"],
+      "additionalProperties": false,
+      "properties": {
+        "max_iterations": {"type": "integer", "minimum": 1},
+        "max_rounds": {"type": "integer", "minimum": 1},
+        "max_agent_calls": {"type": "integer", "minimum": 1},
+        "max_seconds": {"type": "integer", "minimum": 1},
+        "stall_rounds": {"type": "integer", "minimum": 1}
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/track"}
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/criterion"}
+    }
+  },
+  "$defs": {
+    "track": {
+      "type": "object",
+      "required": ["id", "name", "depends_on", "criteria"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^T[0-9]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "depends_on": {"type": "array", "items": {"type": "string", "pattern": "^T[0-9]+$"}},
+        "criteria": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^C[0-9]+$"}}
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "required": ["id", "track", "text", "severity", "verify"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^C[0-9]+$"},
+        "track": {"type": "string", "pattern": "^T[0-9]+$"},
+        "text": {"type": "string", "minLength": 1},
+        "severity": {"enum": ["blocker", "major", "minor"]},
+        "verify": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

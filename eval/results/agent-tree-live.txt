@@ -1,0 +1,27 @@
+--- 16:07:55Z
+main (orchestrator)
+--- 16:09:17Z
+main (orchestrator)
+└── ● rev#1  tiered-loop:loop-reviewer · running
+--- 16:09:27Z
+main (orchestrator)
+└── ● rev#1  tiered-loop:loop-reviewer · running
+    └── ● work·T1#1.1  tiered-loop:loop-worker · running
+--- 16:09:49Z
+main (orchestrator)
+└── ● rev#1  tiered-loop:loop-reviewer · running
+    └── ◌ work·T1#1.1  tiered-loop:loop-worker · done
+--- 16:10:01Z
+main (orchestrator)
+└── ◌ rev#1  tiered-loop:loop-reviewer · done
+    └── ◌ work·T1#1.1  tiered-loop:loop-worker · done
+--- 16:10:23Z
+main (orchestrator)
+├── ● audit#1  tiered-loop:loop-auditor · running
+└── ◌ rev#1  tiered-loop:loop-reviewer · done
+    └── ◌ work·T1#1.1  tiered-loop:loop-worker · done
+--- 16:10:45Z
+main (orchestrator)
+├── ◌ audit#1  tiered-loop:loop-auditor · done
+└── ◌ rev#1  tiered-loop:loop-reviewer · done
+    └── ◌ work·T1#1.1  tiered-loop:loop-worker · done

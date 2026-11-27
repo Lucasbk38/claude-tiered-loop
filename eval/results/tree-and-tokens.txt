@@ -1,0 +1,12 @@
+spec-1 (orchestrator)
+├── rev#1 (tiered-loop:loop-reviewer, claude-sonnet-5-5)
+│   └── work·T1#1.1 (tiered-loop:loop-worker, claude-haiku-5-5)
+└── audit#1 (tiered-loop:loop-auditor, claude-sonnet-5-5)
+
+family                calls        input       output   cache_read  cache_write        total
+opus                      0            0            0            0            0            0
+sonnet                    2           32         5731       224958        39575       270296
+haiku                     1           12         5218        61313        17759        84302
+other                     0            0            0            0            0            0
+orchestrator             14           28         8505       549430        50888       608851
+total                    17           72        19454       835701       108222       963449

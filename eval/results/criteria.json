@@ -1,0 +1,93 @@
+{
+  "run_id": "spec-1",
+  "goal": "Make textstats.py conform to SPEC.md, keep public API, tests pass",
+  "created": "2026-11-09T16:08:39Z",
+  "tiers": {
+    "orchestrator": "opus",
+    "reviewer": "sonnet",
+    "worker": "haiku",
+    "auditor": "sonnet"
+  },
+  "budgets": {
+    "max_iterations": 3,
+    "max_rounds": 3,
+    "max_agent_calls": 25,
+    "max_seconds": 7200,
+    "stall_rounds": 2
+  },
+  "tracks": [
+    {
+      "id": "T1",
+      "name": "textstats spec conformance",
+      "depends_on": [],
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "track": "T1",
+      "severity": "blocker",
+      "text": "The full test suite passes (python3 -m unittest discover)",
+      "verify": "python3 -m unittest discover -q"
+    },
+    {
+      "id": "C2",
+      "track": "T1",
+      "severity": "blocker",
+      "text": "word_count splits on any whitespace run (spaces, tabs, newlines, leading/trailing) and gives 0 for empty or whitespace-only text",
+      "verify": "python3 -c \"from textstats import word_count as w; assert w('a  b\\\\tc\\\\nd ')==4; assert w('  lead trail  ')==2; assert w('')==0; assert w(' \\\\t\\\\n ')==0; assert w('x')==1\""
+    },
+    {
+      "id": "C3",
+      "track": "T1",
+      "severity": "blocker",
+      "text": "avg_word_length uses whitespace-run word definition, returns a float, and returns 0.0 for empty or whitespace-only text (no exception)",
+      "verify": "python3 -c \"from textstats import avg_word_length as a; r=a('ab  cde\\\\tf'); assert isinstance(r,float) and abs(r-2.0)<1e-9; z=a(''); assert z==0.0 and isinstance(z,float); assert a(' \\\\n\\\\t')==0.0; assert abs(a('abc')-3.0)<1e-9\""
+    },
+    {
+      "id": "C4",
+      "track": "T1",
+      "severity": "blocker",
+      "text": "top_words lowercases words before counting and splits on any whitespace",
+      "verify": "python3 -c \"from textstats import top_words as t; assert t('The the\\\\tTHE a',1)==[('the',3)]; assert t('A a\\\\nb',2)==[('a',2),('b',1)]\""
+    },
+    {
+      "id": "C5",
+      "track": "T1",
+      "severity": "blocker",
+      "text": "top_words orders by count descending then word ascending, returns at most n entries, list of tuples",
+      "verify": "python3 -c \"from textstats import top_words as t; assert t('d c b a c b a d e',3)==[('a',2),('b',2),('c',2)]; assert t('z y y x',5)==[('y',2),('x',1),('z',1)]; assert t('a b',0)==[]; assert t('',3)==[]; r=t('b a',2); assert r==[('a',1),('b',1)] and all(type(e) is tuple for e in r)\""
+    },
+    {
+      "id": "C6",
+      "track": "T1",
+      "severity": "blocker",
+      "text": "letter_freq returns a dict whose keys are exactly a..z in order, counts case-insensitively (including z/Z), and ignores digits, punctuation, whitespace and non-ASCII characters",
+      "verify": "python3 -c \"import string; from textstats import letter_freq as f; d=f('AbZz 9!\\\\t\\\\u00e9'); assert list(d)==list(string.ascii_lowercase); assert d['a']==1 and d['b']==1 and d['z']==2; assert sum(d.values())==4; e=f(''); assert list(e)==list(string.ascii_lowercase) and sum(e.values())==0\""
+    },
+    {
+      "id": "C7",
+      "track": "T1",
+      "severity": "blocker",
+      "text": "Public API kept: textstats exposes word_count(text), avg_word_length(text), top_words(text, n), letter_freq(text) with those exact parameter names",
+      "verify": "python3 -c \"import inspect, textstats as m; s=lambda f: list(inspect.signature(f).parameters); assert s(m.word_count)==['text']; assert s(m.avg_word_length)==['text']; assert s(m.top_words)==['text','n']; assert s(m.letter_freq)==['text']\""
+    },
+    {
+      "id": "C8",
+      "track": "T1",
+      "severity": "major",
+      "text": "test_textstats.py gains regression tests for each spec edge case fixed (whitespace runs, empty input, case folding, alphabetical ties, letter z and key order); the existing 5 tests are kept unchanged",
+      "verify": "[ \"$(grep -c '    def test_' test_textstats.py)\" -ge 11 ] && ! git diff --no-color 0926d20 -- test_textstats.py | grep -q '^-    '"
+    }
+  ]
+}

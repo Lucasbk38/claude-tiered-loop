@@ -1,0 +1,11 @@
+{
+  "name": "tiered-loop",
+  "version": "0.3.0",
+  "description": "Verified worker loop for Claude Code: criteria with executable checks, lean workers, verify gate (lite, default); reviewer lanes and blind audit opt-in (full).",
+  "author": {
+    "name": "Lucasbk38"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Lucasbk38/claude-tiered-loop",
+  "homepage": "https://github.com/Lucasbk38/claude-tiered-loop"
+}

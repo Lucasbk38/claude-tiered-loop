@@ -1,0 +1,13 @@
+{
+  "name": "claude-tiered-loop",
+  "owner": {
+    "name": "Lucasbk38"
+  },
+  "plugins": [
+    {
+      "name": "tiered-loop",
+      "source": "./",
+      "description": "Tiered orchestrator, reviewer and worker loop for Claude Code: criteria first, delegated work, fail-closed reviews, blind audit"
+    }
+  ]
+}

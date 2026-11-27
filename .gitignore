@@ -1,0 +1,5 @@
+.loop/
+rapports/
+PLAN.md
+__pycache__/
+.DS_Store
